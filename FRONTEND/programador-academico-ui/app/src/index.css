@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#f7f7f8] text-secundario antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Smooth focus rings globally */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primario ring-offset-2;
+  }
+
+  /* Consistent cursor on all interactive elements */
+  button,
+  [role="button"],
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* Disabled state */
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@layer components {
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primario px-5 py-2.5
+           text-sm font-semibold text-white
+           transition-all duration-150 ease-out
+           hover:brightness-110 hover:shadow-lg hover:shadow-primario/20 hover:-translate-y-px
+           active:scale-[0.97] active:shadow-none
+           focus-visible:ring-2 focus-visible:ring-primario focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* Ghost / outline button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gris10 px-5 py-2.5
+           text-sm font-semibold text-secundario
+           transition-all duration-150 ease-out
+           hover:bg-gris10 hover:border-gris30
+           active:scale-[0.97]
+           focus-visible:ring-2 focus-visible:ring-gris50 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-negado px-5 py-2.5
+           text-sm font-semibold text-white
+           transition-all duration-150 ease-out
+           hover:brightness-110 hover:shadow-lg hover:shadow-negado/20 hover:-translate-y-px
+           active:scale-[0.97]
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* Form inputs */
+  .input-base {
+    @apply w-full rounded-lg border-2 border-gris10 bg-white px-4 py-2.5
+           text-sm font-medium text-secundario placeholder:text-gris30
+           transition-all duration-150
+           hover:border-gris30
+           focus:border-primario focus:outline-none focus:ring-2 focus:ring-primario/10;
+  }
+}
+
+@layer utilities {
+  /* Thin custom scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #E5E7EB transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #E5E7EB;
+    border-radius: 99px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #9E9E9E;
+  }
+
+  /* Hide scrollbar completely */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

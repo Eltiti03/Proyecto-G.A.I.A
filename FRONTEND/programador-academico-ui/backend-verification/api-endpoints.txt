@@ -1,0 +1,38 @@
+# API Endpoints to Verify
+
+Based on the academic programming system, these endpoints should exist:
+
+## Authentication
+- POST /auth/login
+- PATCH /auth/configurar-password
+- POST /auth/cargar-usuarios-csv
+
+## Alumnos
+- POST /alumnos/cargar-alumnos-csv
+
+## Docentes
+- POST /docentes/cargar-nomina-csv
+- GET /docentes/
+- GET /docentes/{id}
+
+## Asignaturas
+- POST /asignaturas/cargar-pensum-csv
+- GET /asignaturas/
+- GET /asignaturas/{id}
+
+## Programación
+- POST /programacion/
+- GET /programacion/
+- GET /programacion/{id}
+- PATCH /programacion/{id}
+- DELETE /programacion/{id}
+
+## Consultas
+- GET /consultas/horario-docente/{docenteId}
+- GET /consultas/horario-programa
+- GET /consultas/uso-salon/{salonId}
+- GET /consultas/mi-horario/{alumnoId}
+
+## IA
+- POST /ia/consultar
+- POST /ia/chat-admin
